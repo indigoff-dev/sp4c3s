@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SP4C3S — Propuestas de rediseño</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0e0d;color:#ece6dc;font:300 15px/1.6 "SP4 Avenir",Avenir,sans-serif;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px clamp(20px,4vw,56px)}
+header img{height:34px}
+.mono{font:400 11px/1.4 "SP4 Avenir Next","SP4 Avenir",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#968d80}
+main{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(236,230,220,.1);border-top:1px solid rgba(236,230,220,.1)}
+.p{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3vw,44px);min-height:78svh;isolation:isolate}
+.p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.05);transition:transform 1.6s cubic-bezier(.16,1,.3,1),filter 1s;filter:grayscale(.4) brightness(.55)}
+.p::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(10,9,8,.9))}
+.p:hover img{transform:scale(1);filter:none brightness(.6)}
+.p h2{font-size:clamp(44px,4.6vw,76px);line-height:1;margin:16px 0 18px;font-weight:300}
+.p h2{font-family:"SP4 Avenir",sans-serif;font-weight:100!important;letter-spacing:-.02em}
+.n3 h2{text-transform:uppercase}
+.p p{max-width:38ch;color:rgba(236,230,220,.78)}
+.p .go{margin-top:28px;display:inline-flex;gap:12px;align-items:center;color:#ece6dc}
+.p .go::after{content:"→";transition:transform .5s}
+.p:hover .go::after{transform:translateX(6px)}
+.sw{display:flex;gap:6px;margin-top:22px}
+.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+@media (max-width:900px){main{grid-template-columns:1fr}.p{min-height:70svh}}
+</style>
+</head>
+<body>
+<header><img src="assets/img/logo-spaces-white.png" alt="SP4C3S"><span class="mono">Rediseño — 3 propuestas</span></header>
+<main>
+  <a class="p n1" href="propuesta-1-noir/">
+    <img src="assets/img/slider-1.jpg" alt="">
+    <span class="mono">Propuesta 01</span>
+    <h2>Noir</h2>
+    <p>Cinematográfica y oscura. Video a pantalla completa, Avenir ultraligera a gran escala, acentos champagne y divisiones que cambian el fondo al pasar el cursor.</p>
+    <div class="sw"><i style="background:#0c0b0a"></i><i style="background:#c9a97a"></i><i style="background:#ece6dc"></i></div>
+    <span class="go mono">Ver propuesta</span>
+  </a>
+  <a class="p n2" href="propuesta-2-travertine/">
+    <img src="assets/img/who-weare.jpg" alt="">
+    <span class="mono">Propuesta 02</span>
+    <h2>Travertine</h2>
+    <p>Clara y editorial, como una maison. Tonos hueso y bronce, hero dividido con transición de cortina y carrusel arrastrable de divisiones.</p>
+    <div class="sw"><i style="background:#f3eee6"></i><i style="background:#cdbfac"></i><i style="background:#8b6b47"></i><i style="background:#1f1c18"></i></div>
+    <span class="go mono">Ver propuesta</span>
+  </a>
+  <a class="p n3" href="propuesta-3-atelier/">
+    <img src="assets/img/BeyondArchitecture.jpg" alt="">
+    <span class="mono">Propuesta 03</span>
+    <h2>Atelier</h2>
+    <p>Arquitectónica y conceptual. La “puerta” (3) se abre con el scroll hasta llenar la pantalla, retícula visible, scroll horizontal y la “ventana” (4) en el contacto.</p>
+    <div class="sw"><i style="background:#e6e3dd"></i><i style="background:#141413"></i><i style="background:#a8683a"></i></div>
+    <span class="go mono">Ver propuesta</span>
+  </a>
+</main>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SP4C3S — Full Interior Solutions</title>
+<meta name="description" content="We are a collective of visionaries, architects, and designers who believe every environment tells a unique story.">
+<link rel="icon" href="https://sp4c3s.com/images/favicon.jpg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{
+  --paper:#e6e3dd; --paper-2:#dcd8d0; --graph:#141413; --graph-2:#1d1c1a; --mid:#6c6860; --ochre:#a8683a;
+  --line:rgba(20,20,19,.16); --line-l:rgba(230,227,221,.16);
+  --sans:"SP4 Avenir",Avenir,sans-serif; --serif:"SP4 Avenir",Avenir,sans-serif; --mono:"SP4 Avenir Next","SP4 Avenir",sans-serif;
+  --ease:cubic-bezier(.7,0,.2,1); --ease-o:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(18px,3.2vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--graph);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ochre);color:#fff}
+.mono{font:400 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none}
+.logo-dark{filter:brightness(0);opacity:.9}
+
+/* architectural grid overlay */
+.grid-ov{position:fixed;inset:0 var(--pad);z-index:1;pointer-events:none;display:grid;grid-template-columns:repeat(12,1fr)}
+.grid-ov i{border-left:1px solid rgba(20,20,19,.045)}.grid-ov i:last-child{border-right:1px solid rgba(20,20,19,.045)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:60;display:grid;grid-template-columns:repeat(12,1fr);align-items:center;padding:20px var(--pad);mix-blend-mode:difference;color:#e6e3dd}
+.nav .logo{grid-column:1/span 3}
+.nav .logo img{height:34px;width:auto;filter:none}
+.nav .tag{grid-column:4/span 3}
+.nav ul{grid-column:7/span 5;list-style:none;display:flex;gap:clamp(14px,2vw,30px)}
+.nav ul a{position:relative}
+.nav ul a::before{content:"[";opacity:0;margin-right:4px;transition:opacity .3s}
+.nav ul a::after{content:"]";opacity:0;margin-left:4px;transition:opacity .3s}
+.nav ul a:hover::before,.nav ul a:hover::after{opacity:1}
+.nav .menu-btn{grid-column:12;justify-self:end;display:flex;align-items:center;gap:10px}
+.nav,.h-meta{transition:color .45s var(--ease-o)}
+.nav::before{content:"";position:absolute;inset:0 0 -50px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(20,20,19,.5),rgba(20,20,19,0));opacity:0;transition:opacity .5s var(--ease-o)}
+.nav.light{mix-blend-mode:normal;color:#fff}
+.nav.light .logo img{filter:brightness(0) invert(1)}
+.nav.media::before{opacity:1}
+.h-stick.full .h-meta{color:#fff}
+.nav .menu-btn i{display:block;width:22px;height:9px;border-top:1px solid currentColor;border-bottom:1px solid currentColor;transition:.4s var(--ease)}
+body.menu-open .nav .menu-btn i{height:0;border-bottom:0;transform:rotate(45deg)}
+
+/* overlay menu */
+.ov{position:fixed;inset:0;z-index:55;background:var(--graph);color:var(--paper);display:grid;grid-template-columns:repeat(12,1fr);gap:0 0;padding:110px var(--pad) 36px;clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease)}
+body.menu-open .ov{clip-path:inset(0)}
+.ov-main{grid-column:1/span 7;display:flex;flex-direction:column;justify-content:flex-end}
+.ov-main a{display:flex;align-items:baseline;gap:18px;font:300 clamp(40px,6.4vw,104px)/1 var(--sans);letter-spacing:-.04em;text-transform:uppercase;border-top:1px solid var(--line-l);padding:10px 0;transition:color .3s,padding .5s var(--ease-o)}
+.ov-main a span{font:400 11px/1 var(--mono);letter-spacing:.06em}
+.ov-main a:hover{color:var(--ochre);padding-left:18px}
+.ov-side{grid-column:9/span 4;display:flex;flex-direction:column;justify-content:flex-end;gap:30px}
+.ov-side h5{margin-bottom:12px;color:rgba(230,227,221,.5)}
+.ov-side a{display:block;font:300 15px/1.9 var(--sans)}
+.ov-side a:hover{color:var(--ochre)}
+
+/* hero: the door */
+.hero{position:relative;height:240svh}
+.h-stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:var(--paper)}
+.door{position:absolute;left:50%;top:54%;width:var(--w,26vw);height:var(--h,64svh);transform:translate(-50%,-50%);border-radius:var(--r,999px 999px 0 0);overflow:hidden;z-index:2;will-change:width,height}
+.door video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.door::after{content:"";position:absolute;inset:0;background:rgba(20,20,19,var(--shade,0))}
+.word{position:absolute;top:54%;transform:translateY(-50%);font:200 clamp(70px,15vw,250px)/.8 var(--sans);letter-spacing:-.06em;z-index:3;mix-blend-mode:difference;color:#e6e3dd;will-change:transform}
+.word.l{right:calc(50% + var(--gap,13vw) + 1vw)}
+.word.r{left:calc(50% + var(--gap,13vw) + 1vw)}
+.h-meta{position:absolute;inset:auto var(--pad) 26px;display:grid;grid-template-columns:repeat(12,1fr);z-index:4;align-items:end}
+.h-meta .a{grid-column:1/span 3}
+.h-meta .b{grid-column:6/span 2;text-align:center}
+.h-meta .c{grid-column:10/span 3;text-align:right}
+.h-top{position:absolute;top:96px;left:var(--pad);right:var(--pad);display:grid;grid-template-columns:repeat(12,1fr);z-index:4}
+.h-top p{grid-column:1/span 4;font:300 clamp(18px,1.6vw,24px)/1.3 var(--sans);letter-spacing:-.01em}
+.h-top p em{font-family:var(--serif);font-style:italic}
+.h-top .mono{grid-column:10/span 3;text-align:right}
+.h-final{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;color:#fff;opacity:var(--fo,0);pointer-events:none}
+.h-final h1{font:200 clamp(40px,7vw,120px)/.95 var(--sans);letter-spacing:-.05em;text-transform:uppercase}
+.h-final h1 em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.01em}
+.h-final .mono{display:block;margin-bottom:24px}
+
+/* manifesto: 3 columns */
+.sec{position:relative;z-index:2;padding:clamp(90px,11vw,170px) var(--pad)}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:0 clamp(14px,1.6vw,24px)}
+.s-label{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--graph);padding-top:14px;margin-bottom:clamp(50px,7vw,100px)}
+.mf{grid-column:span 4;padding-right:clamp(10px,2vw,40px)}
+.mf .mono{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:28px;color:var(--mid)}
+.mf h2{font:300 clamp(34px,3.6vw,58px)/.95 var(--sans);letter-spacing:-.045em;text-transform:uppercase;margin-bottom:26px}
+.mf h2 em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.01em}
+.mf p{color:#3b3934;font-size:15px}
+.mf b{font-weight:500}
+.mf figure{margin-bottom:28px;aspect-ratio:4/5;overflow:hidden;background:var(--paper-2)}
+.mf figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35);transition:filter 1s,transform 1.6s var(--ease-o)}
+.mf:hover figure img{filter:none;transform:scale(1.04)}
+.mf:nth-child(3){margin-top:clamp(40px,7vw,120px)}
+.mf:nth-child(4){margin-top:clamp(80px,14vw,240px)}
+
+/* about */
+.about{background:var(--paper-2)}
+.about h2{grid-column:1/span 11;font:200 clamp(44px,7.4vw,132px)/.88 var(--sans);letter-spacing:-.055em;text-transform:uppercase;margin-bottom:clamp(60px,8vw,120px)}
+.about h2 em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.02em;color:var(--ochre)}
+.ab-num{grid-column:1/span 4;position:relative}
+.ab-num .stick{position:sticky;top:120px}
+.big-n{font:200 clamp(160px,22vw,360px)/.75 var(--sans);letter-spacing:-.08em;position:relative;height:.8em}
+.big-n span{position:absolute;left:0;top:0;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .8s var(--ease-o)}
+.big-n span.on{opacity:1;transform:none}
+.big-n span small{font-size:.5em;color:var(--ochre);vertical-align:top}
+.ab-num .mono{margin-top:24px;color:var(--mid)}
+.ab-body{grid-column:6/span 7}
+.ab-body .lead{font:300 clamp(22px,2vw,30px)/1.3 var(--sans);letter-spacing:-.02em;margin-bottom:28px}
+.ab-body .lead+p,.ab-body .lead+p+p{color:#3b3934;max-width:58ch;margin-bottom:18px}
+.ab-body b{font-weight:500}
+.spec{margin-top:clamp(50px,6vw,80px);border-top:1px solid var(--graph)}
+.spec-i{border-bottom:1px solid var(--line)}
+.spec-b{width:100%;display:grid;grid-template-columns:64px 1fr 24px;gap:16px;align-items:center;padding:24px 0;text-align:left}
+.spec-b .mono{color:var(--mid)}
+.spec-b h3{font:400 clamp(18px,1.5vw,22px)/1.25 var(--sans);letter-spacing:-.01em}
+.spec-b i{width:14px;height:14px;position:relative;justify-self:end}
+.spec-b i::before,.spec-b i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .5s var(--ease)}
+.spec-b i::after{transform:rotate(90deg)}
+.spec-i.open .spec-b i::after{transform:none}
+.spec-i.open .spec-b .mono{color:var(--ochre)}
+.spec-c{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.spec-i.open .spec-c{grid-template-rows:1fr}
+.spec-c>div{overflow:hidden}
+.spec-c p{padding:0 40px 28px 80px;color:#3b3934;font-size:15px}
+
+/* divisions horizontal */
+.dv{position:relative;z-index:2;background:var(--graph);color:var(--paper)}
+.dv-pin{height:calc(var(--n,7) * 75vh + 100vh)}
+.dv-stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.dv-head{position:absolute;top:96px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line-l);padding-top:14px}
+.dv-head h2{font:200 clamp(30px,3.4vw,56px)/1 var(--sans);letter-spacing:-.04em;text-transform:uppercase}
+.dv-head h2 em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--ochre)}
+.dv-row{display:flex;gap:clamp(18px,2vw,32px);padding-left:var(--pad);will-change:transform;margin-top:80px}
+.panel{flex:0 0 clamp(300px,44vw,720px);display:grid;grid-template-rows:auto auto;gap:18px}
+.panel .ph{aspect-ratio:16/10;overflow:hidden;position:relative}
+.panel .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease-o)}
+.panel:hover .ph img{transform:scale(1.05)}
+.panel .ph .mono{position:absolute;top:14px;left:14px;color:#fff;mix-blend-mode:difference}
+.panel .info{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:end;border-top:1px solid var(--line-l);padding-top:16px}
+.panel h3{font:300 clamp(30px,3vw,50px)/1 var(--sans);letter-spacing:-.045em;text-transform:uppercase}
+.panel p{grid-column:1;color:rgba(230,227,221,.62);font-size:14.5px;max-width:40ch}
+.panel .go{grid-row:1/span 2;grid-column:2;align-self:end;color:var(--ochre)}
+.panel .go::after{content:" ↗"}
+.dv-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;display:flex;align-items:center;gap:20px}
+.dv-bar .track{flex:1;height:1px;background:var(--line-l);position:relative}
+.dv-bar .track i{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--ochre);transform-origin:left;transform:scaleX(var(--p,0))}
+
+/* solutions table */
+.sol-h{grid-column:1/span 9;font:200 clamp(40px,6vw,104px)/.9 var(--sans);letter-spacing:-.055em;text-transform:uppercase;margin-bottom:clamp(50px,6vw,90px)}
+.sol-h em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.02em;color:var(--ochre)}
+.tbl{grid-column:1/-1;border-top:1px solid var(--graph)}
+.tr{display:grid;grid-template-columns:repeat(12,1fr);gap:0 clamp(14px,1.6vw,24px);align-items:center;padding:clamp(18px,2vw,28px) 0;border-bottom:1px solid var(--line);position:relative;transition:padding .5s var(--ease-o),color .3s}
+.tr .mono:first-child{grid-column:1;color:var(--mid)}
+.tr h3{grid-column:2/span 7;font:300 clamp(30px,4vw,68px)/1 var(--sans);letter-spacing:-.05em;text-transform:uppercase;transition:transform .6s var(--ease-o)}
+.tr .mono.more{grid-column:12;justify-self:end;display:flex;gap:8px;align-items:center}
+.tr .mono.more::after{content:"→";transition:transform .5s var(--ease-o)}
+.tr:hover h3{transform:translateX(18px)}
+.tr:hover .mono.more::after{transform:translateX(6px) rotate(-45deg)}
+.tr:hover{color:var(--ochre)}
+.peek{position:fixed;z-index:40;top:0;left:0;width:clamp(200px,20vw,320px);aspect-ratio:3/4;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s,transform .5s var(--ease-o)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.peek img.on{opacity:1}
+
+/* cta */
+.cta{background:var(--graph);color:var(--paper);overflow:hidden}
+.cta .s-label{border-color:var(--line-l)}
+.cta h2{grid-column:1/-1;font:200 clamp(52px,10.4vw,190px)/.84 var(--sans);letter-spacing:-.065em;text-transform:uppercase}
+.cta h2 em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.02em;color:var(--ochre)}
+.cta .txt{grid-column:7/span 5;margin-top:clamp(40px,5vw,70px);color:rgba(230,227,221,.72)}
+.cta .win{grid-column:1/span 5;margin-top:clamp(40px,5vw,70px);aspect-ratio:4/3;overflow:hidden;position:relative}
+.cta .win img{width:100%;height:100%;object-fit:cover}
+.cta .win::before,.cta .win::after{content:"";position:absolute;background:var(--graph);z-index:2}
+.cta .win::before{left:50%;top:0;bottom:0;width:6px;transform:translateX(-50%)}
+.cta .win::after{top:50%;left:0;right:0;height:6px;transform:translateY(-50%)}
+.cbtn{display:inline-flex;align-items:center;justify-content:space-between;gap:40px;margin-top:40px;min-width:260px;padding:20px 24px;background:var(--ochre);color:#fff;font:400 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:background .4s,gap .5s var(--ease-o)}
+.cbtn:hover{background:#c27a45;gap:60px}
+
+footer{background:var(--graph-2);color:var(--paper);padding:clamp(60px,7vw,100px) var(--pad) 26px;position:relative;z-index:2}
+.f-g{display:grid;grid-template-columns:repeat(12,1fr);gap:40px clamp(14px,1.6vw,24px)}
+.f-g>div{grid-column:span 3}
+.f-g h5{color:rgba(230,227,221,.45);margin-bottom:18px;border-bottom:1px solid var(--line-l);padding-bottom:10px}
+.f-g a{display:block;font:300 15px/2 var(--sans);transition:color .3s}
+.f-g a:hover{color:var(--ochre)}
+.f-g .msg{font:300 clamp(24px,2.2vw,34px)/1.15 var(--sans);letter-spacing:-.03em}
+.f-g .msg strong{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ochre)}
+.f-logo{margin-top:clamp(60px,8vw,110px);display:flex;justify-content:space-between;align-items:end;gap:30px;border-top:1px solid var(--line-l);padding-top:26px}
+.f-logo img{width:min(380px,60vw)}
+.f-logo .mono{text-align:right;color:rgba(230,227,221,.5);line-height:2}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease-o),transform 1.2s var(--ease-o)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+
+@media (max-width:1000px){
+  .nav ul,.nav .tag{display:none}.nav .logo{grid-column:1/span 6}.nav .menu-btn{grid-column:7/span 6}
+  .mf{grid-column:1/-1;margin:0 0 70px!important;padding:0}
+  .mf figure{aspect-ratio:16/10}
+  .ab-num{grid-column:1/-1;margin-bottom:40px}.ab-num .stick{position:static}
+  .ab-body{grid-column:1/-1}
+  .ov-main,.ov-side{grid-column:1/-1}.ov-side{margin-top:40px}
+  .cta .txt,.cta .win{grid-column:1/-1}
+  .f-g>div{grid-column:span 6}
+  .h-top p{grid-column:1/span 9}
+  .h-meta .b{display:none}.h-meta .a{grid-column:1/span 6}.h-meta .c{grid-column:7/span 6}
+}
+@media (max-width:700px){
+  .dv-pin{height:auto}.dv-stick{position:static;height:auto;padding:150px 0 60px}
+  .dv-head{top:60px}
+  .dv-row{flex-direction:column;padding:0 var(--pad);transform:none!important;margin-top:0}
+  .dv-bar{display:none}.panel{flex:auto}
+  .tr h3{grid-column:2/span 9}.tr .mono.more{grid-column:11/span 2}
+  .spec-c p{padding:0 0 24px 0}
+  .spec-b{grid-template-columns:44px 1fr 18px}
+  .f-g>div{grid-column:1/-1}
+  .word{font-size:13vw;letter-spacing:-.05em}
+}
+@media (hover:none){.peek{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* === Tipografía original SP4C3S (Avenir) === */
+:root{--sans:"SP4 Avenir",Avenir,"Avenir Next",sans-serif;--serif:"SP4 Avenir",Avenir,"Avenir Next",sans-serif;--mono:"SP4 Avenir Next","SP4 Avenir",sans-serif}
+*{font-style:normal!important}
+.mono,.cbtn{font-size:10.5px;letter-spacing:.16em}
+.word,.h-final h1,.mf h2,.about h2,.dv-head h2,.panel h3,.sol-h,.tr h3,.cta h2,.ov-main a{letter-spacing:-.02em}
+.big-n{letter-spacing:-.05em}
+.h-top p em,.mf h2 em,.about h2 em,.dv-head h2 em,.sol-h em,.cta h2 em,.h-final h1 em{text-transform:inherit;letter-spacing:inherit;font-weight:400}
+.h-final h1,.mf h2,.panel h3,.tr h3,.ov-main a{font-weight:200}
+.h-top p{font-weight:300}.h-top p em{font-weight:400}
+.f-g .msg strong{font-family:var(--sans);font-weight:400}
+</style>
+</head>
+<body>
+<div class="grid-ov" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <a href="#" class="logo" aria-label="SP4C3S"><img src="../assets/img/logo-spaces-white.png" alt="SP4C3S — Full Interior Solutions"></a>
+  <span class="tag mono">Full Interior Solutions</span>
+  <ul class="mono">
+    <li><a href="#about-us">About Us</a></li>
+    <li><a href="#divisions">Divisions</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="https://sp4c3s.com/partners.html">Partners</a></li>
+    <li><a href="https://sp4c3s.com/contact.html">Contact</a></li>
+  </ul>
+  <button class="menu-btn mono" id="menuBtn"><span id="menuTxt">Menu</span><i></i></button>
+</header>
+
+<div class="ov">
+  <nav class="ov-main">
+    <a href="#about-us"><span>01</span>About Us</a>
+    <a href="#divisions"><span>02</span>Divisions</a>
+    <a href="#solutions"><span>03</span>Solutions</a>
+    <a href="https://sp4c3s.com/partners.html"><span>04</span>Partners</a>
+    <a href="https://sp4c3s.com/contact.html"><span>05</span>Contact</a>
+  </nav>
+  <div class="ov-side">
+    <div><h5 class="mono">Divisions</h5>
+      <a href="https://sp4c3s.com/residential.html">Residential</a><a href="https://sp4c3s.com/commercial.html">Commercial</a><a href="https://sp4c3s.com/hospitality.html">Hospitality</a><a href="https://sp4c3s.com/industrial.html">Industrial</a><a href="https://sp4c3s.com/education.html">Education</a><a href="https://sp4c3s.com/government.html">Government</a><a href="https://sp4c3s.com/healthcare.html">Healthcare</a></div>
+    <div><h5 class="mono">Language</h5><a href="#">English</a><a href="#">Spanish</a></div>
+  </div>
+</div>
+
+<!-- HERO / THE DOOR -->
+<section class="hero" id="hero">
+  <div class="h-stick">
+    <div class="h-top"><p>Where design meets <em>lifestyle</em> in perfect harmony</p><span class="mono">Interior Solutions</span></div>
+    <span class="word l" aria-hidden="true">SP4</span>
+    <div class="door" id="door"><video autoplay muted loop playsinline poster="../assets/img/slider-1.jpg"><source src="../assets/video/hero.mp4" type="video/mp4"></video></div>
+    <span class="word r" aria-hidden="true">C3S</span>
+    <div class="h-final"><div><span class="mono">Interior Solutions</span><h1>Beyond <em>Architecture</em></h1></div></div>
+    <div class="h-meta mono"><span class="a">[3] The door</span><span class="b">Scroll ↓</span><span class="c">[4] The window</span></div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="sec" id="perspective">
+  <div class="row">
+    <div class="s-label mono rv"><span>Interior Solutions</span><span>SP4C3S</span></div>
+    <article class="mf rv">
+      <div class="mono"><span>01</span><span>Who We Are</span></div>
+      <figure><img src="../assets/img/who-weare.jpg" alt="" loading="lazy"></figure>
+      <h2>Who <em>We Are</em></h2>
+      <p>We are a collective of visionaries, architects, and designers who believe every environment tells a unique story. Rooted in luxury and driven by innovation, we craft spaces that merge precision with creativity. From residential to commercial and hospitality, our expertise spans diverse sectors, delivering bespoke projects that transform spaces into immersive experiences.</p>
+    </article>
+    <article class="mf rv d1">
+      <div class="mono"><span>02</span><span>What We Do</span></div>
+      <figure><img src="../assets/img/what-wedo.jpg" alt="" loading="lazy"></figure>
+      <h2>What <em>We Do</em></h2>
+      <p><b>SP4C3S</b> is where design transcends boundaries, creating environments that resonate with both strength and creativity. We specialize in crafting complete surroundings, from residential to commercial, blending architecture with artistry. Our approach is rooted in a commitment to luxury, precision, and innovation, ensuring that every project reflects the unique vision of those who inhabit it.</p>
+    </article>
+    <article class="mf rv d2">
+      <div class="mono"><span>03</span><span>Perspective</span></div>
+      <figure><img src="../assets/img/BeyondArchitecture.jpg" alt="" loading="lazy"></figure>
+      <h2>Beyond <em>Architecture</em></h2>
+      <p>We transcend traditional architecture to create environments that resonate on a deeper level. We shape structures and experiences fused together to craft memorable spaces that speak for themselves. Combining the art of design with the science of architecture, we craft spaces that inspire, connect, and reflect both vision and precision. Beyond architecture, we create transformative environments that live, breathe, and evolve with you.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec about" id="about-us">
+  <div class="row">
+    <div class="s-label mono rv"><span>About Us</span><span>3 + 4</span></div>
+    <h2 class="rv">Where design meets lifestyle in <em>perfect harmony</em></h2>
+    <div class="ab-num"><div class="stick">
+      <div class="big-n" id="bigN"><span class="on">3</span><span>4</span><span>3<small>+</small>4</span></div>
+      <p class="mono" id="bigL">The door</p>
+    </div></div>
+    <div class="ab-body">
+      <p class="lead rv">We specialize in providing solutions for architecture and interior design, seamlessly blending innovation and aesthetics with technology and functionality.</p>
+      <p class="rv">Beyond design, beyond luxury, there lies a realm where creativity and structure unite. A place where each space is shaped to reflect your essence, blending warmth with precision. At <b>SP4C3S</b>, we turn your vision into a timeless reality.</p>
+      <p class="rv">We curate experiences that evoke emotion, balance, and purpose. At <b>SP4C3S</b>, our designs reflect who you are and the legacy you aim to build.</p>
+      <div class="spec rv">
+        <div class="spec-i open" data-l="The door"><button class="spec-b"><span class="mono">[3]</span><h3>The Creative Force: Opening the Door to Innovation</h3><i></i></button>
+          <div class="spec-c"><div><p>The number 3 represents the door to the unknown, to new possibilities. This symbolism is central to our brand, as we believe in opening doors to a world where design merges with luxury. It also symbolizes creativity, warmth, fertility, and a deep connection with nature. We base our work on these principles, designing spaces filled with life, beauty, and harmony.</p></div></div></div>
+        <div class="spec-i" data-l="The window"><button class="spec-b"><span class="mono">[4]</span><h3>The Foundation of Strength: Building with Structure</h3><i></i></button>
+          <div class="spec-c"><div><p>The number 4 is the key to structure and stability. Like a window offering a clear, precise view, it symbolizes the vision of a solid, well-founded project. The energy of four is tied to the realization of goals, discipline, and the strength needed to bring grand ideas to life. In our work, we aim to emulate this powerful energy through impeccable structural design, reflecting sovereignty, luxury, and authority.</p></div></div></div>
+        <div class="spec-i" data-l="Harmony"><button class="spec-b"><span class="mono">[3+4]</span><h3>Harmony of Beauty and Precision</h3><i></i></button>
+          <div class="spec-c"><div><p>The number 3 is associated with beauty, harmony, and balance, while the number 4 represents structure, reason, and perseverance. By combining these two principles, we aim to create designs that are not only visually captivating but also deeply grounded in logic and functionality. This duality of energies results in environments that are both emotionally impactful and solid, durable, and capable of evolving over time.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVISIONS -->
+<section class="dv" id="divisions">
+  <div class="dv-pin" id="dvPin">
+    <div class="dv-stick">
+      <div class="dv-head"><h2>Our <em>Divisions</em></h2><span class="mono" id="dvC">01 / 07</span></div>
+      <div class="dv-row" id="dvRow">
+        <a class="panel" href="https://sp4c3s.com/residential.html"><div class="ph"><img src="../assets/img/Residential_1.jpg" alt="Residential" loading="lazy"><span class="mono">D—01</span></div><div class="info"><h3>Residential</h3><p>Residences shaped by vision, crafted with mastery.</p><span class="mono go">Explore Further</span></div></a>
+        <a class="panel" href="https://sp4c3s.com/commercial.html"><div class="ph"><img src="../assets/img/commercial_1.jpg" alt="Commercial" loading="lazy"><span class="mono">D—02</span></div><div class="info"><h3>Commercial</h3><p>Designed to elevate your business and inspire success.</p><span class="mono go">Explore Further</span></div></a>
+        <a class="panel" href="https://sp4c3s.com/hospitality.html"><div class="ph"><img src="../assets/img/Hospitality_Spaces_0-1.jpg" alt="Hospitality" loading="lazy"><span class="mono">D—03</span></div><div class="info"><h3>Hospitality</h3><p>Luxury and experience redefined for high-end hospitality spaces.</p><span class="mono go">Explore Further</span></div></a>
+        <a class="panel" href="https://sp4c3s.com/industrial.html"><div class="ph"><img src="../assets/img/industrial.jpg" alt="Industrial" loading="lazy"><span class="mono">D—04</span></div><div class="info"><h3>Industrial</h3><p>Performance and durability for high-impact industrial spaces.</p><span class="mono go">Explore Further</span></div></a>
+        <a class="panel" href="https://sp4c3s.com/education.html"><div class="ph"><img src="../assets/img/eeeeeducation.jpg" alt="Education" loading="lazy"><span class="mono">D—05</span></div><div class="info"><h3>Education</h3><p>Creating environments that foster growth, knowledge, and innovation.</p><span class="mono go">Explore Further</span></div></a>
+        <a class="panel" href="https://sp4c3s.com/government.html"><div class="ph"><img src="../assets/img/gouverment.jpg" alt="Government" loading="lazy"><span class="mono">D—06</span></div><div class="info"><h3>Government</h3><p>Empowering projects that shape communities with structure and vision.</p><span class="mono go">Explore Further</span></div></a>
+        <a class="panel" href="https://sp4c3s.com/healthcare.html"><div class="ph"><img src="../assets/img/healthcare.jpg" alt="Healthcare" loading="lazy"><span class="mono">D—07</span></div><div class="info"><h3>Healthcare</h3><p>Designing healing environments that inspire wellness and care.</p><span class="mono go">Explore Further</span></div></a>
+      </div>
+      <div class="dv-bar mono"><span>Drag / Scroll</span><div class="track"><i id="dvP"></i></div><span>07</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="sec" id="solutions">
+  <div class="row">
+    <div class="s-label mono rv"><span>Solutions</span><span>06</span></div>
+    <h2 class="sol-h rv">Lifestyle in perfect <em>full interior</em> solutions</h2>
+    <div class="tbl" id="tbl">
+      <a class="tr" href="https://sp4c3s.com/furniture-solutions.html" data-i="0"><span class="mono">S—01</span><h3>Furniture</h3><span class="mono more">More</span></a>
+      <a class="tr" href="https://sp4c3s.com/window-treatment-solutions.html" data-i="1"><span class="mono">S—02</span><h3>Window Treatment</h3><span class="mono more">More</span></a>
+      <a class="tr" href="https://sp4c3s.com/surfaces-solutions.html" data-i="2"><span class="mono">S—03</span><h3>Surfaces</h3><span class="mono more">More</span></a>
+      <a class="tr" href="https://sp4c3s.com/lighting-solutions.html" data-i="3"><span class="mono">S—04</span><h3>Lighting</h3><span class="mono more">More</span></a>
+      <a class="tr" href="https://sp4c3s.com/facades-solution.html" data-i="4"><span class="mono">S—05</span><h3>Facades</h3><span class="mono more">More</span></a>
+      <a class="tr" href="https://sp4c3s.com/exterior-solutions.html" data-i="5"><span class="mono">S—06</span><h3>Exterior</h3><span class="mono more">More</span></a>
+    </div>
+  </div>
+</section>
+<div class="peek" id="peek" aria-hidden="true">
+  <img src="../assets/img/FurnitureCover.jpg" alt=""><img src="../assets/img/window-treatment.jpg" alt=""><img src="../assets/img/surfaces.jpg" alt=""><img src="../assets/img/lighting.jpg" alt=""><img src="../assets/img/facades.jpg" alt=""><img src="../assets/img/exterior.jpg" alt="">
+</div>
+
+<!-- CTA -->
+<section class="sec cta">
+  <div class="row">
+    <div class="s-label mono rv"><span>Contact Us for Expert Design Consultation</span><span>→</span></div>
+    <h2 class="rv">Ready to transform <em>your spaces?</em></h2>
+    <div class="win rv"><img src="../assets/img/Spaces-Marca.jpg" alt="" loading="lazy"></div>
+    <div class="txt rv d1">
+      <p>At SP4C3S, we provide bespoke design solutions tailored to your business needs. Contact us today, and our expert team will guide you through every step of the process.</p>
+      <a class="cbtn" href="https://sp4c3s.com/contact.html"><span>Get in Touch</span><span>↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-g">
+    <div><h5 class="mono">Divisions</h5><a href="https://sp4c3s.com/residential.html">Residential</a><a href="https://sp4c3s.com/commercial.html">Commercial</a><a href="https://sp4c3s.com/hospitality.html">Hospitality</a><a href="https://sp4c3s.com/industrial.html">Industrial</a><a href="https://sp4c3s.com/education.html">Education</a><a href="https://sp4c3s.com/government.html">Government</a><a href="https://sp4c3s.com/healthcare.html">Healthcare</a></div>
+    <div><h5 class="mono">Solutions</h5><a href="https://sp4c3s.com/furniture-solutions.html">Furniture</a><a href="https://sp4c3s.com/window-treatment-solutions.html">Window Treatment</a><a href="https://sp4c3s.com/surfaces-solutions.html">Surfaces</a><a href="https://sp4c3s.com/lighting-solutions.html">Lighting</a><a href="https://sp4c3s.com/facades-solution.html">Facades</a><a href="https://sp4c3s.com/exterior-solutions.html">Exterior</a></div>
+    <div><h5 class="mono">Contact</h5><a href="https://www.instagram.com/sp4c3s.design/" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:info@sp4.design?subject=Hi">info@sp4.design</a></div>
+    <div><h5 class="mono">Message</h5><a class="msg" href="https://sp4c3s.com/contact.html">Drop us a message <strong>here</strong></a></div>
+  </div>
+  <div class="f-logo"><img src="../assets/img/logo-spaces-white.png" alt="SP4C3S" loading="lazy"><p class="mono">Created by Spaces.<br>© 2025, SPACES.</p></div>
+</footer>
+
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3);
+
+  // menu
+  const mt=document.getElementById('menuTxt');
+  document.getElementById('menuBtn').onclick=()=>{document.body.classList.toggle('menu-open');mt.textContent=document.body.classList.contains('menu-open')?'Close':'Menu'};
+  document.querySelectorAll('.ov a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');mt.textContent='Menu'}));
+
+  // hero door
+  const hero=document.getElementById('hero'),door=document.getElementById('door'),st=hero.querySelector('.h-stick');
+  const wl=hero.querySelector('.word.l'),wr=hero.querySelector('.word.r'),fin=hero.querySelector('.h-final'),top=hero.querySelector('.h-top');
+  const heroFx=()=>{
+    const vw=innerWidth,vh=innerHeight,mob=vw<700;
+    const p=reduce?0:ease(clamp(-hero.getBoundingClientRect().top/(hero.offsetHeight-vh)));
+    const w0=mob?40:26,h0=mob?50:64;
+    door.style.setProperty('--w',(w0+(100-w0)*p)+'vw');
+    door.style.setProperty('--h',(h0+(100-h0)*p)+'svh');
+    door.style.top=(54-4*p)+'%';
+    const r=Math.round((1-p)*999);door.style.setProperty('--r',`${r}px ${r}px 0 0`);
+    door.style.setProperty('--shade',(p*.35).toFixed(3));
+    st.style.setProperty('--gap',((w0/2)*(1-p)+p*30)+'vw');
+    wl.style.opacity=wr.style.opacity=(1-p*1.6).toFixed(3);
+    top.style.opacity=(1-p*2.5).toFixed(3);
+    fin.style.setProperty('--fo',clamp((p-.6)/.35).toFixed(3));
+  };
+
+  // divisions horizontal
+  const pin=document.getElementById('dvPin'),row=document.getElementById('dvRow'),dvP=document.getElementById('dvP'),dvC=document.getElementById('dvC');
+  pin.style.setProperty('--n',row.children.length);
+  const dvFx=()=>{if(innerWidth<=700)return;
+    const r=pin.getBoundingClientRect(),total=pin.offsetHeight-innerHeight,p=clamp(-r.top/total);
+    const max=row.scrollWidth-innerWidth+parseFloat(getComputedStyle(row).paddingLeft);
+    row.style.transform=`translate3d(${-p*max}px,0,0)`;dvP.style.setProperty('--p',p);
+    dvC.textContent='0'+(Math.min(7,Math.floor(p*6.999)+1))+' / 07'};
+
+  // nav legibility: white when it sits over the full-bleed video or a dark section
+  const nav=document.querySelector('.nav'),darks=[...document.querySelectorAll('.dv,.cta,footer')];
+  const navFx=()=>{const y=nav.offsetHeight/2,r=door.getBoundingClientRect();
+    const media=r.top<=nav.offsetHeight&&r.bottom>nav.offsetHeight&&r.left<=innerWidth*.04;
+    const dark=darks.some(s=>{const b=s.getBoundingClientRect();return b.top<=y&&b.bottom>y});
+    nav.classList.toggle('light',media||dark);nav.classList.toggle('media',media);
+    st.classList.toggle('full',r.left<=innerWidth*.04&&r.bottom>=innerHeight*.9)};
+  const onScroll=()=>{heroFx();dvFx();navFx()};
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+  // about spec accordion + big numeral
+  const items=[...document.querySelectorAll('.spec-i')],nums=[...document.querySelectorAll('#bigN span')],bl=document.getElementById('bigL');
+  items.forEach((it,k)=>it.querySelector('.spec-b').onclick=()=>{const o=it.classList.contains('open');items.forEach(x=>x.classList.remove('open'));
+    if(!o)it.classList.add('open');const a=o?0:k;nums.forEach((n,j)=>n.classList.toggle('on',j===a));bl.textContent=items[a].dataset.l});
+
+  // solutions peek
+  const peek=document.getElementById('peek'),pi=[...peek.children];let px=0,py=0,cx=0,cy=0,raf;
+  const loop=()=>{cx+=(px-cx)*.16;cy+=(py-cy)*.16;peek.style.left=cx+'px';peek.style.top=cy+'px';raf=requestAnimationFrame(loop)};
+  document.querySelectorAll('.tr').forEach(r=>{r.addEventListener('mouseenter',e=>{pi.forEach((m,j)=>m.classList.toggle('on',j==r.dataset.i));peek.classList.add('on');if(!raf){cx=px=e.clientX;cy=py=e.clientY;loop()}});
+    r.addEventListener('mousemove',e=>{px=e.clientX+180;py=e.clientY})});
+  document.getElementById('tbl').addEventListener('mouseleave',()=>{peek.classList.remove('on');cancelAnimationFrame(raf);raf=null});
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
